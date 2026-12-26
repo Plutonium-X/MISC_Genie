@@ -3,10 +3,8 @@ AUTHOR ~dragon@blackwyrmlair.net~
 VERSION ~3.1~
 
 ALWAYS
-	ACTION_DEFINE_ARRAY dr_reload BEGIN
-	~setup RGenie.tra~
-	END
-	ACTION_DEFINE_ARRAY dr_noconvert BEGIN END
+	ACTION_DEFINE_ARRAY dr_reload BEGIN	RGenie END
+	ACTION_DEFINE_ARRAY dr_noconvert BEGIN setup END
 	LAF HANDLE_CHARSETS
 		INT_VAR
 		infer_charset = 1
@@ -15,25 +13,31 @@ ALWAYS
 		noconvert_array = dr_noconvert
 		reload_array = dr_reload
 	END
-	ACTION_IF GAME_IS ~EET~ BEGIN
+	ACTION_IF NOT VARIABLE_IS_SET bg2_chapter BEGIN
+		ACTION_IF GAME_IS ~eet~ BEGIN
+		OUTER_SET bg2_chapter = 12
+		END ELSE BEGIN
+		OUTER_SET bg2_chapter = 0
+		END
 		OUTER_FOR (i=1; i<=10; i=i+1) BEGIN
 		OUTER_SET bg2_chapter = bg2_chapter + 1
 		OUTER_SPRINT name_source ~bg2_chapter_%i%~
 		OUTER_SET EVAL ~%name_source%~ = bg2_chapter
+		END
 	END
-  END
 END
 
 AUTO_TRA ~RGenie/tra/%s~
 
-LANGUAGE ~English~ ~english~ ~RGenie/tra/english/setup RGenie.tra~
-LANGUAGE ~Español~ ~spanish~ ~RGenie/tra/spanish/setup RGenie.tra~
-LANGUAGE ~ãááª¨©~ ~russian~ ~RGenie/tra/russian/setup RGenie.tra~
-LANGUAGE ~Czech~   ~czech~   ~RGenie/tra/czech/setup RGenie.tra~
-LANGUAGE ~Polish~  ~polish~  ~RGenie/tra/polish/setup RGenie.tra~
-LANGUAGE ~Italian~  ~italian~  ~RGenie/tra/italian/setup RGenie.tra~
-LANGUAGE ~German~  ~german~  ~RGenie/tra/german/setup RGenie.tra~
-LANGUAGE ~French~  ~french~  ~RGenie/tra/french/setup RGenie.tra~
+LANGUAGE ~English~ ~english~ ~RGenie/tra/english/setup.tra~ ~RGenie/tra/english/RGenie.tra~
+LANGUAGE ~Español~ ~spanish~ ~RGenie/tra/spanish/setup.tra~ ~RGenie/tra/spanish/RGenie.tra~
+LANGUAGE ~Русский язык~ ~russian~ ~RGenie/tra/russian/setup.tra~ ~RGenie/tra/russian/RGenie.tra~
+LANGUAGE ~Czech~   ~czech~ ~RGenie/tra/czech/setup.tra~ ~RGenie/tra/czech/RGenie.tra~
+LANGUAGE ~Polish~  ~polish~ ~RGenie/tra/polish/setup.tra~ ~RGenie/tra/polish/RGenie.tra~
+LANGUAGE ~Italian~  ~italian~ ~RGenie/tra/italian/setup.tra~ ~RGenie/tra/italian/RGenie.tra~
+LANGUAGE ~German~  ~german~ ~RGenie/tra/german/setup.tra~ ~RGenie/tra/german/RGenie.tra~
+LANGUAGE ~French~  ~french~ ~RGenie/tra/french/setup.tra~ ~RGenie/tra/french/RGenie.tra~
+LANGUAGE ~Simplified Chinese~ ~schinese~ ~RGenie/tra/schinese/setup.tra~ ~RGenie/tra/schinese/RGenie.tra~
 
 
 BEGIN @0

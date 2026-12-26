@@ -1,0 +1,13 @@
+@9001 = ~[Uu]tilisable[ %tab%]+[Uu]niquement[ %tab%]+[Pp]ar[ %tab%]*:~
+@9002 = ~\([Nn]on[ %tab%]+\|[Ii]n\)[Uu]tilisable[ %tab%]+[Pp]ar[ %tab%]*:~
+
+@1    = ~Portail~
+@2    = ~Flûte de Convocation du Génie de Ribald~
+@3    = ~Lorsqu'on joue de cette flûte, le génie de Ribald est invoqué dans le but de téléporter le groupe vers le Marché de l'Aventurier. Ribald a de nombreux clients réguliers à travers tout Féérune. Cependant, conscient du fait que ses clients les plus aventureux ont mieux à faire que de traverser la moitié du pays pour aller jusqu'à son échoppe, Ribald a demandé à un Génie qu'il a capturé au détour de l'une de ses aventures de téléporter jusqu'à son commerce quiconque jouerait de l'une de ces flûtes.
+
+PARAMETRES :
+
+Cet objet peut, une fois par jour, convoquer un génie qui téléportera le groupe vers le Marché de l'Aventurier et l'en fera revenir.
+
+Inutilisable par :
+ Tueur de Mages~
